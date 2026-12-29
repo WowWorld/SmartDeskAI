@@ -1,0 +1,37 @@
+# docker compose up -d --build                      启动离线演示
+# docker compose --profile workflow up -d --build   同时启动 n8n
+# docker compose down                               停止（数据保留）
+name: smartdesk-ai
+
+services:
+  app:
+    build: .
+    image: smartdesk-ai:1.0.0
+    ports: ["127.0.0.1:${PORT:-8000}:8000"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DB_PATH: /data/smartdesk.db
+      DEMO_DATA_DIR: /app/demo-data
+      STATIC_DIR: /app/static
+    volumes: ["app-data:/data"]
+    restart: unless-stopped
+
+  n8n:
+    image: n8nio/n8n:2.50.20
+    profiles: [workflow]
+    ports: ["127.0.0.1:${N8N_PORT:-5678}:5678"]
+    environment:
+      GENERIC_TIMEZONE: Asia/Shanghai
+      TZ: Asia/Shanghai
+      N8N_DIAGNOSTICS_ENABLED: "false"
+    volumes: ["n8n-data:/home/node/.n8n"]
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  app-data:
+  n8n-data:

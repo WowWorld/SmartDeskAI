@@ -1,0 +1,14 @@
+.git
+.env
+.venv
+data
+dist
+**/node_modules
+**/dist
+**/__pycache__
+**/.pytest_cache
+e2e
+docs
+showcase
+test-records
+workflows

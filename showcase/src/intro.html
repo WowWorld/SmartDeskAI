@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>智客 AI 项目介绍</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+body { margin: 0; width: 210mm; height: 297mm; padding: 15mm 17mm 12mm; font: 10.3pt/1.65 "PingFang SC", sans-serif; color: #12282a; display: grid; align-content: space-between; -webkit-print-color-adjust: exact }
+h1 { font-size: 29pt; line-height: 1.25; margin: 0 }
+h2 { font-size: 12.5pt; margin: 0 0 1.2mm }
+p, ul { margin: 0 } ul { padding-left: 4.5mm }
+.lead { font-size: 12pt; color: #45595b; margin-top: 2mm }
+.rail { height: 2mm; border-radius: 1mm; background: linear-gradient(90deg, #008573 0 46%, #c97800 46% 70%, #008573 70%) }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm }
+.shots img { width: 100%; border: .3mm solid #d3dddc; border-radius: 2mm; display: block }
+figure { margin: 0 } figcaption { font-size: 8.8pt; color: #5c7072; margin-top: 1mm }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 9mm }
+table { width: 100%; border-collapse: collapse; font-size: 9.6pt } td { padding: 1.3mm 3mm 1.3mm 0; border-top: .2mm solid #d3dddc; vertical-align: top } td:first-child { width: 33mm; font-weight: 600 }
+.note { background: #eef3f2; border-radius: 2mm; padding: 3mm 4.5mm; font-size: 9.3pt }
+</style>
+<header><h1>智客 AI</h1><p class="lead">电商智能客服与运营平台演示。AI 先接待，拿不准的交给人，店长能追到每一次交接。</p></header>
+<div class="rail"></div>
+<div class="shots">
+  <figure><img src="../../test-records/screenshots/F03-政策引用.png"><figcaption>政策问答：结合本人订单给出结论，标注文档、版本和段落</figcaption></figure>
+  <figure><img src="../../test-records/screenshots/F05-客服工作台.png"><figcaption>人工接管：左侧竖线由青绿变为琥珀，表示从 AI 交到人工</figcaption></figure>
+</div>
+<div class="two">
+  <section><h2>解决什么问题</h2><ul><li>顾客不用反复报订单信息</li><li>客服接手时知道问过什么、查到什么、要判断什么</li><li>店长从日报追查到对应的脱敏会话</li></ul></section>
+  <section><h2>演示场景</h2><ul><li>按预算和用途选耳机，追问时记住条件</li><li>查本人物流，越权查单一律拒绝</li><li>核对换货资格，确认后生成唯一工单</li></ul></section>
+</div>
+<section><h2>技术方法</h2><table>
+<tr><td>技术栈</td><td>Vue 3、TypeScript、FastAPI、SQLite，附 Docker Compose、Dify 和 n8n 配置</td></tr>
+<tr><td>权限</td><td>订单归属由服务端会话判定，模型和前端都不能指定“查谁的订单”</td></tr>
+<tr><td>防重复建单</td><td>请求编号幂等、写事务、数据库唯一约束三层保证。8 个并发确认只产生 1 张工单</td></tr>
+<tr><td>防编造</td><td>答案必须来自已发布文档。依据不足时说明缺什么，并给出人工入口</td></tr>
+<tr><td>密钥</td><td>只存在环境变量，只发往白名单主机，不入库、不回显、不进日志</td></tr>
+</table></section>
+<section><h2>演示结果</h2><p>样本日有 4 个已结束会话，其中 3 个由 AI 独立解决并获顾客确认，看板显示 75%。这是虚构样本，用来验证统计口径，不代表真实业务效果。</p></section>
+<p class="note"><b>模拟数据：</b>商品、订单、物流、人物，以及离线模式的回答。<b>真实执行：</b>后端接口、权限校验、工单写入、n8n 2.50.20 日报流程。<b>待联调：</b>真实大模型、Dify 应用、Docker 部署。</p>
+</html>

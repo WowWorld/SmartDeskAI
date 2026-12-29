@@ -1,0 +1,363 @@
+{
+  "id": "smartdeskdaily01",
+  "name": "智客 AI 每日经营日报",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * *"
+            }
+          ]
+        }
+      },
+      "id": "sd-8-0-0",
+      "name": "每天 09:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "sd-4-0-200",
+      "name": "手动运行",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// ===== 部署时按需修改这一段 =====\nconst BASE_URL = 'http://127.0.0.1:8000'; // 后端地址。n8n 跑在 Docker 里时改为 http://app:8000\nconst REPORT_DATE = '';                    // 留空 = 前一自然日（北京时间）；补跑时填 YYYY-MM-DD\nconst PUSH_WEBHOOK = '';                   // 可选：测试渠道的 Webhook 地址，留空则不推送\n// ================================\nconst yesterday = new Date(Date.now() + 8 * 3600e3 - 24 * 3600e3).toISOString().slice(0, 10);\nreturn [{ json: { base_url: BASE_URL, date: REPORT_DATE || yesterday, push_webhook: PUSH_WEBHOOK } }];"
+      },
+      "id": "sd-4-240-100",
+      "name": "运行参数",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.base_url }}/api/integrations/daily-data?date={{ $json.date }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "sd-6-480-100",
+      "name": "读取脱敏记录",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        100
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "smartdesk-integration",
+          "name": "智客 AI 集成令牌"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 日报汇总。与后端 app/services/reports.py 的 summarize() 逻辑一致，测试会逐日比对两者结果。\n// 修改后运行 python3 scripts/build_n8n_workflow.py 重新生成流程 JSON。\nconst NEGATIVE = /投诉|差评|差劲|骗|太慢|生气|失望|忍|没人管|退钱/;\n\nfunction summarize(data) {\n  const topics = new Map();\n  for (const record of data.records) {\n    for (const q of record.questions) {\n      const label = data.topics[q.topic];\n      if (!label) continue;\n      if (!topics.has(label)) topics.set(label, { topic: label, count: 0, examples: [], conversation_ids: [] });\n      const entry = topics.get(label);\n      entry.count += 1;\n      if (entry.examples.length < 3 && !entry.examples.includes(q.text)) entry.examples.push(q.text);\n      if (!entry.conversation_ids.includes(record.conversation_id)) entry.conversation_ids.push(record.conversation_id);\n    }\n  }\n\n  const complaints = [];\n  for (const record of data.records) {\n    const negative = record.questions.find((q) => NEGATIVE.test(q.text));\n    const reasons = [];\n    if (negative) reasons.push('出现不满表述');\n    if (record.rating !== null && record.rating <= 2) reasons.push(`评分 ${record.rating} 分`);\n    if (record.resolved === false) reasons.push('顾客反馈未解决');\n    if (reasons.length) {\n      const last = record.questions.length ? record.questions[record.questions.length - 1].text : '';\n      complaints.push({ conversation_id: record.conversation_id, reason: reasons.join('、'), excerpt: negative ? negative.text : last });\n    }\n  }\n\n  const byCodePoint = (a, b) => (a < b ? -1 : a > b ? 1 : 0);\n  return {\n    date: data.date,\n    stats: data.stats,\n    top_questions: [...topics.values()].sort((a, b) => b.count - a.count || byCodePoint(a.topic, b.topic)).slice(0, 5),\n    complaints,\n    open_tickets: data.open_tickets,\n  };\n}\n\nreturn [{ json: summarize($input.first().json) }];"
+      },
+      "id": "sd-4-720-0",
+      "name": "汇总日报",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('运行参数').first().json.base_url }}/api/integrations/daily-report",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "sd-4-960-0",
+      "name": "保存日报",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "smartdesk-integration",
+          "name": "智客 AI 集成令牌"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "push",
+              "leftValue": "={{ $('运行参数').first().json.push_webhook }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "sd-5-1200-0",
+      "name": "需要推送？",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1200,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $('运行参数').first().json.push_webhook }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ msgtype: 'text', text: { content: `${$('汇总日报').first().json.date} 经营日报：${$('汇总日报').first().json.stats.conversations} 个会话，转人工 ${$('汇总日报').first().json.stats.handoffs}，潜在投诉 ${$('汇总日报').first().json.complaints.length}，待跟进工单 ${$('汇总日报').first().json.open_tickets.length}（模拟数据）` } }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "sd-7-1440--80",
+      "name": "推送到测试渠道",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1440,
+        -80
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 任一步失败都会到这里，把原因交给后端登记，管理后台可查看并重跑\nconst config = $('运行参数').first().json;\nconst error = $input.first().json.error;\nconst text = typeof error === 'string' ? error : (error?.message ?? error?.description ?? JSON.stringify(error ?? '未知错误'));\nreturn [{ json: { base_url: config.base_url, date: config.date, error: String(text).slice(0, 500) } }];"
+      },
+      "id": "sd-6-960-260",
+      "name": "整理失败原因",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.base_url }}/api/integrations/report-failure",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ date: $json.date, error: $json.error }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "sd-4-1200-260",
+      "name": "登记失败",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        260
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "smartdesk-integration",
+          "name": "智客 AI 集成令牌"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "errorMessage": "={{ '日报生成失败：' + $('整理失败原因').first().json.error }}"
+      },
+      "id": "sd-6-1440-260",
+      "name": "标记执行失败",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1440,
+        260
+      ]
+    }
+  ],
+  "connections": {
+    "每天 09:00": {
+      "main": [
+        [
+          {
+            "node": "运行参数",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "手动运行": {
+      "main": [
+        [
+          {
+            "node": "运行参数",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "运行参数": {
+      "main": [
+        [
+          {
+            "node": "读取脱敏记录",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "读取脱敏记录": {
+      "main": [
+        [
+          {
+            "node": "汇总日报",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "整理失败原因",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "汇总日报": {
+      "main": [
+        [
+          {
+            "node": "保存日报",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "整理失败原因",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "保存日报": {
+      "main": [
+        [
+          {
+            "node": "需要推送？",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "整理失败原因",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "需要推送？": {
+      "main": [
+        [
+          {
+            "node": "推送到测试渠道",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "整理失败原因": {
+      "main": [
+        [
+          {
+            "node": "登记失败",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "登记失败": {
+      "main": [
+        [
+          {
+            "node": "标记执行失败",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "timezone": "Asia/Shanghai",
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "pinData": {}
+}

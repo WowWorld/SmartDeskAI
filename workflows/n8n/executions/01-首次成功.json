@@ -1,0 +1,210 @@
+{
+  "说明": "首次执行",
+  "备注": "同日期第 1 次写入",
+  "n8n 版本": "2.50.20",
+  "开始时间(UTC)": "2026-12-29T07:38:45.654Z",
+  "结束时间(UTC)": "2026-12-29T07:38:46.334Z",
+  "结果": "success",
+  "结束原因": "",
+  "节点": [
+    {
+      "节点": "手动运行",
+      "状态": "success",
+      "耗时毫秒": 0
+    },
+    {
+      "节点": "运行参数",
+      "状态": "success",
+      "耗时毫秒": 600,
+      "输出": {
+        "base_url": "http://127.0.0.1:8000",
+        "date": "2026-12-28",
+        "push_webhook": ""
+      }
+    },
+    {
+      "节点": "读取脱敏记录",
+      "状态": "success",
+      "耗时毫秒": 44,
+      "输出": {
+        "date": "2026-12-28",
+        "topics": {
+          "recommend": "商品选购",
+          "logistics": "订单物流",
+          "policy": "售后政策",
+          "exchange": "换货申请",
+          "ticket": "工单进度",
+          "complaint": "投诉",
+          "handoff": "要求人工",
+          "unknown": "未识别问题"
+        },
+        "stats": {
+          "visitors": 4,
+          "conversations": 4,
+          "handoffs": 1,
+          "ended": 4,
+          "ai_resolved": 3,
+          "resolution_rate": 0.75
+        },
+        "records": [
+          {
+            "conversation_id": 44,
+            "customer": "C25",
+            "handed_off": false,
+            "handoff_reason": "",
+            "resolved": true,
+            "rating": 5,
+            "questions": [
+              {
+                "text": "通勤用，预算 400 元以内",
+                "topic": "recommend"
+              },
+              {
+                "text": "有降噪吗",
+                "topic": "recommend"
+              }
+            ]
+          },
+          {
+            "conversation_id": 45,
+            "customer": "C26",
+            "handed_off": false,
+            "handoff_reason": "",
+            "resolved": true,
+            "rating": 4,
+            "questions": [
+              {
+                "text": "我的耳机到哪了？",
+                "topic": "logistics"
+              }
+            ]
+          },
+          {
+            "conversation_id": 46,
+            "customer": "C27",
+            "handed_off": false,
+            "handoff_reason": "",
+            "resolved": true,
+            "rating": null,
+            "questions": [
+              {
+                "text": "签收一周了左耳没声音，还能换吗？",
+                "topic": "policy"
+              }
+            ]
+          },
+          {
+            "conversation_id": 47,
+            "customer": "C28",
+            "handed_off": true,
+            "handoff_reason": "顾客投诉",
+            "resolved": false,
+            "rating": 2,
+            "questions": [
+              {
+                "text": "物流三天没动了，怎么回事",
+                "topic": "logistics"
+              },
+              {
+                "text": "太慢了，我要投诉！我的电话 138****0099",
+                "topic": "complaint"
+              }
+            ]
+          }
+        ],
+        "open_tickets": []
+      }
+    },
+    {
+      "节点": "汇总日报",
+      "状态": "success",
+      "耗时毫秒": 7,
+      "输出": {
+        "date": "2026-12-28",
+        "stats": {
+          "visitors": 4,
+          "conversations": 4,
+          "handoffs": 1,
+          "ended": 4,
+          "ai_resolved": 3,
+          "resolution_rate": 0.75
+        },
+        "top_questions": [
+          {
+            "topic": "商品选购",
+            "count": 2,
+            "examples": [
+              "通勤用，预算 400 元以内",
+              "有降噪吗"
+            ],
+            "conversation_ids": [
+              44
+            ]
+          },
+          {
+            "topic": "订单物流",
+            "count": 2,
+            "examples": [
+              "我的耳机到哪了？",
+              "物流三天没动了，怎么回事"
+            ],
+            "conversation_ids": [
+              45,
+              47
+            ]
+          },
+          {
+            "topic": "售后政策",
+            "count": 1,
+            "examples": [
+              "签收一周了左耳没声音，还能换吗？"
+            ],
+            "conversation_ids": [
+              46
+            ]
+          },
+          {
+            "topic": "投诉",
+            "count": 1,
+            "examples": [
+              "太慢了，我要投诉！我的电话 138****0099"
+            ],
+            "conversation_ids": [
+              47
+            ]
+          }
+        ],
+        "complaints": [
+          {
+            "conversation_id": 47,
+            "reason": "出现不满表述、评分 2 分、顾客反馈未解决",
+            "excerpt": "太慢了，我要投诉！我的电话 138****0099"
+          }
+        ],
+        "open_tickets": []
+      }
+    },
+    {
+      "节点": "保存日报",
+      "状态": "success",
+      "耗时毫秒": 24,
+      "输出": {
+        "report_date": "2026-12-28",
+        "revision": 1,
+        "source": "n8n",
+        "generated_at": "2026-12-29T07:38:46Z"
+      }
+    },
+    {
+      "节点": "需要推送？",
+      "状态": "success",
+      "耗时毫秒": 1,
+      "输出": {
+        "report_date": "2026-12-28",
+        "revision": 1,
+        "source": "n8n",
+        "generated_at": "2026-12-29T07:38:46Z"
+      }
+    }
+  ]
+}

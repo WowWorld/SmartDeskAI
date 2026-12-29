@@ -1,0 +1,14 @@
+.env
+.venv/
+data/
+dist/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+*.db
+*.db-shm
+*.db-wal
+e2e/results/

@@ -1,0 +1,83 @@
+/* 颜色含义固定：青绿 = AI 接待，琥珀 = 人工接待。其他地方不借用这两种颜色表达别的意思。 */
+:root {
+  color-scheme: light;
+  --ink: #12282a;
+  --ink-2: #45595b;
+  --ink-3: #5c7072;
+  --line: #d3dddc;
+  --line-soft: #e4ebea;
+  --mist: #eef3f2;
+  --surface: #ffffff;
+  --ai: #008573;
+  --ai-ink: #006455;
+  --ai-wash: #e2f2ef;
+  --human: #c97800;
+  --human-ink: #875000;
+  --human-wash: #fcf1df;
+  --bad: #b3261e;
+  --bad-wash: #fbe9e7;
+  --font: 'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, sans-serif;
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--mist);
+  -webkit-font-smoothing: antialiased;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+#app { min-height: 100dvh; }
+h1, h2, h3, p, dl, dd, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1 { font-size: 22px; line-height: 1.3; font-weight: 600; }
+h2 { font-size: 17px; line-height: 1.4; font-weight: 600; }
+h3 { font-size: 15px; font-weight: 600; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: var(--ai-ink); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-3); }
+.small { font-size: 13px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--surface); color: var(--ink); cursor: pointer; white-space: nowrap; text-decoration: none; font-size: 14px;
+}
+.btn:hover:not(:disabled) { border-color: var(--ink-3); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn.primary:hover:not(:disabled) { background: #24403f; }
+.btn.human { background: var(--human-wash); border-color: #e5c48f; color: var(--human-ink); }
+.btn.danger { color: var(--bad); }
+.btn.danger.primary { background: var(--bad); border-color: var(--bad); color: #fff; }
+.btn.small { min-height: 30px; padding: 0 10px; font-size: 13px; }
+.btn.link { border-color: transparent; background: none; padding: 0 6px; color: var(--ai-ink); }
+.btn.link.danger { color: var(--bad); }
+
+.field { display: grid; gap: 5px; }
+.field > span { font-size: 13px; color: var(--ink-2); }
+.input {
+  width: 100%; min-height: 36px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface);
+}
+textarea.input { resize: vertical; line-height: 1.6; }
+.input:focus { outline: 2px solid var(--ink); outline-offset: -1px; }
+
+.tag { display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 5px; font-size: 12.5px; line-height: 20px; background: var(--mist); color: var(--ink-2); white-space: nowrap; }
+.tag.ai { background: var(--ai-wash); color: var(--ai-ink); }
+.tag.human { background: var(--human-wash); color: var(--human-ink); }
+.tag.bad { background: var(--bad-wash); color: var(--bad); }
+.tag.solid { background: var(--ink); color: #fff; }
+
+.table-wrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table th { text-align: left; font-weight: 500; color: var(--ink-3); font-size: 13px; padding: 8px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.table td { padding: 11px 12px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+.table tr:last-child td { border-bottom: 0; }
+.table .right { text-align: right; }
+
+.panel { background: var(--surface); border-radius: 12px; padding: 18px 20px; }
+.empty { padding: 36px 16px; text-align: center; color: var(--ink-3); }
+.error-text { color: var(--bad); font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }

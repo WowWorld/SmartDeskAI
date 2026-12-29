@@ -1,0 +1,106 @@
+{
+  "说明": "全部为虚构数据。时间用“距重置时刻的偏移”表示，重置后始终落在合理区间。手机号为测试占位号段。",
+  "users": [
+    { "username": "jia", "display_name": "顾客甲", "role": "customer", "phone": "13800000001" },
+    { "username": "yi", "display_name": "顾客乙", "role": "customer", "phone": "13800000002" },
+    { "username": "agent", "display_name": "客服小林", "role": "agent" },
+    { "username": "agent2", "display_name": "客服小周", "role": "agent" },
+    { "username": "admin", "display_name": "店长", "role": "admin" }
+  ],
+  "products": [
+    { "sku": "ES-RUN-LITE", "name": "回声 Run Lite", "form": "入耳", "scenes": ["运动", "日常"], "features": ["防水"], "price": 199, "stock": 52, "on_sale": true, "summary": "IPX5 防汗，单只 5.2 克，适合日常慢跑。" },
+    { "sku": "ES-RUN-PRO", "name": "回声 Run Pro", "form": "挂耳", "scenes": ["运动"], "features": ["防水", "通话清晰"], "price": 259, "stock": 36, "on_sale": true, "summary": "挂耳防掉，IPX7 防水，适合长跑和骑行。" },
+    { "sku": "ES-RUN-BONE", "name": "回声 Run Air", "form": "骨传导", "scenes": ["运动"], "features": ["防水", "骨传导"], "price": 429, "stock": 18, "on_sale": true, "summary": "骨传导不入耳，户外能听见环境声。" },
+    { "sku": "ES-RUN-MINI", "name": "回声 Run Mini", "form": "入耳", "scenes": ["运动"], "features": ["防水"], "price": 179, "stock": 0, "on_sale": true, "summary": "轻量运动款，目前缺货。" },
+    { "sku": "ES-RUN-OLD", "name": "回声 Run 初代", "form": "挂耳", "scenes": ["运动"], "features": ["防水"], "price": 149, "stock": 9, "on_sale": false, "summary": "上一代运动款，已下架。" },
+    { "sku": "ES-QUIET-MAX", "name": "回声 Quiet Max", "form": "头戴", "scenes": ["通勤", "办公"], "features": ["降噪", "头戴", "通话清晰"], "price": 699, "stock": 14, "on_sale": true, "summary": "头戴主动降噪，续航 50 小时。" },
+    { "sku": "ES-QUIET-BUDS", "name": "回声 Quiet Buds", "form": "入耳", "scenes": ["通勤"], "features": ["降噪"], "price": 349, "stock": 27, "on_sale": true, "summary": "入耳主动降噪，通勤和差旅用。" },
+    { "sku": "ES-PLAY", "name": "回声 Play", "form": "入耳", "scenes": ["游戏"], "features": ["低延迟"], "price": 289, "stock": 21, "on_sale": true, "summary": "游戏模式 48 毫秒低延迟。" },
+    { "sku": "ES-DESK", "name": "回声 Desk", "form": "头戴", "scenes": ["办公"], "features": ["通话清晰", "头戴"], "price": 239, "stock": 30, "on_sale": true, "summary": "单侧收音麦克风，适合会议和网课。" },
+    { "sku": "ES-GO", "name": "回声 Go", "form": "入耳", "scenes": ["日常"], "features": [], "price": 99, "stock": 80, "on_sale": true, "summary": "入门款，听歌追剧够用。" }
+  ],
+  "orders": [
+    {
+      "id": "A101", "username": "jia", "sku": "ES-RUN-PRO", "status": "shipping", "created_hours_ago": 52,
+      "carrier": "模拟快递", "tracking_no": "MN2026000101",
+      "events": [
+        { "hours_ago": 46, "location": "杭州仓", "description": "包裹已出库" },
+        { "hours_ago": 30, "location": "杭州转运中心", "description": "已到达杭州转运中心" },
+        { "hours_ago": 5, "location": "上海转运中心", "description": "已离开上海转运中心，正发往浦东营业点" }
+      ]
+    },
+    {
+      "id": "A102", "username": "jia", "sku": "ES-RUN-PRO", "status": "signed", "created_hours_ago": 216, "signed_hours_ago": 144,
+      "carrier": "模拟快递", "tracking_no": "MN2026000102",
+      "events": [
+        { "hours_ago": 208, "location": "杭州仓", "description": "包裹已出库" },
+        { "hours_ago": 170, "location": "上海转运中心", "description": "已到达上海转运中心" },
+        { "hours_ago": 150, "location": "浦东营业点", "description": "快递员正在派送" },
+        { "hours_ago": 144, "location": "浦东营业点", "description": "已签收，签收人：本人" }
+      ]
+    },
+    {
+      "id": "B201", "username": "yi", "sku": "ES-QUIET-BUDS", "status": "shipping", "created_hours_ago": 40,
+      "carrier": "模拟快递", "tracking_no": "MN2026000201",
+      "events": [
+        { "hours_ago": 34, "location": "杭州仓", "description": "包裹已出库" },
+        { "hours_ago": 9, "location": "南京转运中心", "description": "已到达南京转运中心" }
+      ]
+    }
+  ],
+  "documents": [
+    { "file": "售后服务政策-V1.1.txt", "name": "售后服务政策", "version": "V1.1", "doc_type": "after_sales", "state": "disabled" },
+    { "file": "售后服务政策-V1.2.txt", "name": "售后服务政策", "version": "V1.2", "doc_type": "after_sales", "state": "published" },
+    { "file": "物流配送说明-V1.0.docx", "name": "物流配送说明", "version": "V1.0", "doc_type": "logistics", "state": "published" },
+    { "file": "保修政策-V1.0.pdf", "name": "保修政策", "version": "V1.0", "doc_type": "warranty", "state": "published" },
+    { "file": "耳机使用帮助-V1.0.txt", "name": "耳机使用帮助", "version": "V1.0", "doc_type": "faq", "state": "published" }
+  ],
+  "history": {
+    "说明": "days_ago 为距今天数。前一天固定 4 个已结束会话，3 个由 AI 解决并获顾客确认，看板显示 75%。",
+    "days": [
+      { "days_ago": 1, "items": ["shop:5:1", "track:4:1", "policy::1", "complain:2:0"] },
+      { "days_ago": 2, "items": ["shop:4:1", "track::1", "track:5:1", "warranty:5:1", "human:4:1"] },
+      { "days_ago": 3, "items": ["policy:4:1", "shop::1", "track:3:0"] },
+      { "days_ago": 4, "items": ["shop:5:1", "track:4:1", "policy:4:1", "unknown::", "human:5:1", "track::1"] },
+      { "days_ago": 5, "items": ["track:4:1", "shop:4:1", "complain:1:0", "policy::1"] },
+      { "days_ago": 6, "items": ["shop:5:1", "track::1", "track:4:1"] },
+      { "days_ago": 7, "items": ["policy:5:1", "shop:4:1", "human:3:1", "track:5:1", "warranty::1"] },
+      { "days_ago": 8, "items": ["track:4:1", "unknown::0", "shop::1"] },
+      { "days_ago": 9, "items": ["shop:5:1", "policy:4:1", "track:4:1", "human:4:1"] },
+      { "days_ago": 10, "items": ["track::1", "shop:3:"] },
+      { "days_ago": 11, "items": ["policy:4:1", "track:5:1", "complain:2:0"] },
+      { "days_ago": 12, "items": ["shop:4:1", "track:4:1", "warranty:5:1"] },
+      { "days_ago": 13, "items": ["track:5:1", "shop::1"] }
+    ],
+    "scripts": {
+      "shop": {
+        "turns": [
+          ["通勤用，预算 400 元以内", "recommend", "符合 400 元以内的通勤耳机且有货的有 1 款：回声 Quiet Buds 349 元。"],
+          ["有降噪吗", "recommend", "回声 Quiet Buds 支持主动降噪，适合地铁和差旅。"]
+        ]
+      },
+      "track": { "turns": [["我的耳机到哪了？", "logistics", "您的订单正在运输中，已到达本地转运中心，预计明天派送。"]] },
+      "policy": { "turns": [["签收一周了左耳没声音，还能换吗？", "policy", "店铺支持签收后 15 天内因质量问题换货，您的订单还在期限内。"]] },
+      "warranty": { "turns": [["保修期是多久？", "policy", "主机自签收之日起保修 12 个月。"]] },
+      "unknown": { "turns": [["能帮我开公司抬头的专票吗", "policy", "店铺目前生效的资料里没有相关条款，这个问题需要人工客服确认。"]] },
+      "human": {
+        "handoff": "顾客要求人工服务",
+        "turns": [["我想改收货地址，转人工", "handoff", "好的，为您转接人工客服。"]],
+        "agent": "您好，包裹还没出库，地址已经帮您登记修改了。"
+      },
+      "complain": {
+        "handoff": "顾客投诉",
+        "turns": [
+          ["物流三天没动了，怎么回事", "logistics", "您的订单仍在运输中，最近一次更新是三天前。"],
+          ["太慢了，我要投诉！我的电话 13800000099", "complaint", "很抱歉这次体验不好。我马上为您转接人工客服。"]
+        ],
+        "agent": "非常抱歉让您久等，我已联系快递核实，今天内给您回复。"
+      }
+    },
+    "tickets": [
+      { "days_ago": 9, "status": "done", "reason": "右耳有杂音", "note": "已寄出换新件" },
+      { "days_ago": 5, "status": "closed", "reason": "充电盒无法充电", "note": "顾客更换数据线后恢复正常" }
+    ],
+    "report_days_ago": [4, 3, 2]
+  }
+}
