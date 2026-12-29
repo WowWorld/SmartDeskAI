@@ -8,6 +8,8 @@
 
 > 商品、订单、物流和人物全部虚构。首版不连接真实交易账号，不付款、不退款、不发货。
 
+[产品需求](requirements/V1.0/产品需求文档.md) · [交付索引](delivery/V1.0/交付索引.md) · [部署说明](docs/部署说明.md) · [更新记录](CHANGELOG.md)
+
 ## 启动
 
 需要 macOS、Python 3.11 以上、Node.js 22.12 以上。
@@ -102,8 +104,10 @@ scripts/e2e.sh
 | `backend/` | FastAPI 后端、SQLite 表结构与初始化脚本、测试 |
 | `demo-data/` | 演示数据和知识库源文件 |
 | `workflows/` | Dify 应用 DSL、n8n 流程、导入指南、执行记录 |
-| `docs/` | 需求、架构、接口、数据字典、操作手册、故障排查 |
+| `requirements/` | 各版本的产品需求、Word 快照和[需求变更记录](requirements/CHANGELOG.md) |
+| `delivery/` | 按版本归档的交付索引、验收清单、测试报告和验收报告 |
+| `docs/` | 架构、接口、数据字典、操作手册、故障排查 |
 | `test-records/` | 验收记录与截图 |
 | `showcase/` | 项目介绍、演示录屏、商品封面与文案 |
 
-交付清单 01～07 与文件的对应关系见[交付索引](交付索引.md)。
+交付清单 01～07 与文件的对应关系见[交付索引](delivery/V1.0/交付索引.md)。
